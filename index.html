@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INFORMATION SECURITY · 柯詩涵 s25101328</title>
+<meta name="description" content="Information Security: How Digital Trust Is Built, Broken, and Repaired. A research project by 柯詩涵 (s25101328).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2l12 4v9c0 8-5 13-12 15C9 28 4 23 4 15V6z' fill='%23c4162f'/></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top"><span class="logo">🛡</span><span>Information Security</span></a>
+  <button class="theme-toggle" type="button" aria-label="Toggle dark mode"><span class="knob">☀</span></button>
+</header>
+
+<div class="layout" id="top">
+
+  <!-- ================= LEFT RAIL ================= -->
+  <aside class="rail left" aria-label="Security playground (left)">
+    <div class="card egg">
+      <h3>🌊 Avalanche Lab</h3>
+      <p class="hint">Change one letter and watch the 256-bit SHA-256 fingerprint.</p>
+      <input class="text-in" id="hashIn" type="text" maxlength="60" value="Transfer $100 to KC" aria-label="Text to hash" autocomplete="off" spellcheck="false">
+      <div class="bits" id="bits" role="img" aria-label="SHA-256 fingerprint drawn as 256 squares"></div>
+      <div class="mini-stats" aria-live="polite" id="flipInfo">Changed bits will be highlighted.</div>
+      <div class="row-btns"><button class="btn" id="oneChar" type="button">Change one letter</button></div>
+    </div>
+    <div class="card egg">
+      <img class="gif" src="assets/gifs/key-exchange.gif" alt="Animation: two people mix a public color with their own secret colors, swap the mixtures, and reach the same shared color" width="160" height="160">
+      <p class="hint" style="margin:0">Diffie–Hellman with paint: mix, swap, mix again. Both sides get the same secret color.</p>
+    </div>
+    <div class="card egg">
+      <img class="gif" src="assets/gifs/shield.gif" alt="Animated shield being scanned and approved with a check mark" width="160" height="160">
+      <h3>💡 Did you know?</h3>
+      <div class="fact" id="fact" aria-live="polite">Click for a random security fact.</div>
+      <button class="btn" id="factBtn" type="button">Random fact</button>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+    <section class="hero">
+      <div class="avatar" title="柯詩涵">
+        <img src="assets/profile.jpg" alt="Profile photo of 柯詩涵" width="160" height="160">
+      </div>
+      <span class="eyebrow">Research Topic</span>
+      <h1 class="big-title" id="bigTitle" aria-label="INFORMATION SECURITY"></h1>
+      <p class="tagline">How Digital Trust Is Built, Broken, and Repaired</p>
+      <div class="card id-card">
+        <span class="name">柯詩涵</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="sid">🪪 s25101328</span>
+        <!-- ▼ EMAIL (optional): to show an email address, remove these comment marks and type the address in both places
+        <span class="dot" aria-hidden="true"></span>
+        <a class="mail" href="mailto:name@example.edu">✉️ name@example.edu</a>
+        -->
+      </div>
+    </section>
+
+    <section class="card abstract" aria-labelledby="abs-h">
+      <h2 class="section-title" id="abs-h"><span class="ico">🔐</span>Abstract</h2>
+      <p>
+        <!--ABSTRACT-START-->Information security protects information and information systems so that people can trust them. This paper asks two questions: <span class="hl">why do real systems fail, and what can cryptography actually guarantee?</span> It first reviews the history of the field, its main security goals, and the ideas behind encryption, hash functions, and digital signatures. It then uses the six functions of the <span class="hl">NIST Cybersecurity Framework 2.0</span> (Govern, Identify, Protect, Detect, Respond, Recover) to analyze the <span class="hl">2017 Equifax breach</span>, in which attackers reached the personal data of at least 145.5 million people and stayed unnoticed for <span class="hl">about 76 days</span>. Three small, reproducible experiments then test the building blocks themselves. In 5,000 trials, changing one input bit changed <span class="hl">50.0% of the SHA-256 output</span> on average, compared with 6.2% for a simple checksum. In 1,200 collision searches, shortened hashes collided after about the square root of the number of possible outputs, as the <span class="hl">birthday bound</span> predicts. Finally, on one ordinary computer, a password-hashing function made each guess <span class="hl">about 411,000 times slower</span> than plain SHA-256, turning an average search of 1.9 days into about 2,200 years for a random eight-letter password. The Equifax case shows the other side: the main causes were an outdated contact list, an expired certificate, unsegmented databases, and unencrypted credentials, not broken mathematics. The paper concludes that strong cryptography is <span class="hl">necessary but not sufficient</span>, and that digital trust depends on the daily management of the systems around it.<!--ABSTRACT-END-->
+      </p>
+      <div class="chips" aria-label="Keywords">
+        <span class="chip">Information security</span><span class="chip">Cryptography</span><span class="chip">Hash functions</span>
+        <span class="chip">Password storage</span><span class="chip">NIST CSF 2.0</span><span class="chip">Data breach</span>
+      </div>
+    </section>
+
+    <h2 class="section-title links-title" style="justify-content:center"><span class="ico">🔗</span>Resources</h2>
+    <nav class="links" aria-label="Project resources">
+      <a class="link-card" href="docs/Information_Security_Full_Paper.pdf" target="_blank" rel="noopener">
+        <span class="num">01</span><span class="lc-icon">📄</span>
+        <span class="lc-title">Full Paper</span><span class="lc-sub">Read the complete research paper (PDF)</span>
+      </a>
+      <!-- ▼ VIDEO: paste your video link between the quotes of data-video, e.g. data-video="https://youtu.be/xxxx" -->
+      <a class="link-card" id="videoLink" href="#" data-video="https://youtu.be/vGEr8u0V3Ug" target="_blank" rel="noopener">
+        <span class="num">02</span><span class="lc-icon">🎬</span>
+        <span class="lc-title">Video Report</span><span class="lc-sub">“What is Information Security?” by Cyberhaven (YouTube)</span>
+        <span class="badge" id="videoBadge">Coming soon</span>
+      </a>
+      <a class="link-card" href="docs/Information_Security_Summary.pptx" download>
+        <span class="num">03</span><span class="lc-icon">📊</span>
+        <span class="lc-title">Presentation</span><span class="lc-sub">Summary slides (PowerPoint)</span>
+      </a>
+      <a class="link-card" href="quiz.html">
+        <span class="num">04</span><span class="lc-icon">❓</span>
+        <span class="lc-title">Q &amp; A Quiz</span><span class="lc-sub">15 multiple-choice questions</span>
+      </a>
+      <!-- ▼ WEBSITE: once the site is online you may put its address in SITE_URL at the bottom of this file -->
+      <a class="link-card" id="siteLink" href="./">
+        <span class="num">05</span><span class="lc-icon">🌐</span>
+        <span class="lc-title">Website Link</span><span class="lc-sub">Copy the link to this site</span>
+      </a>
+    </nav>
+
+    <div class="rails-wrap" id="railsWrap"></div>
+  </main>
+
+  <!-- ================= RIGHT RAIL ================= -->
+  <aside class="rail right" aria-label="Security playground (right)">
+    <div class="card egg" id="vaultCard">
+      <h3>🗝️ The Leaky Vault</h3>
+      <p class="hint">Find the 3-digit code. This vault makes a mistake: it tells you <b>which</b> digits are right.</p>
+      <div class="vault-icon" id="vaultIcon" aria-hidden="true">🔒</div>
+      <div class="dials" id="dials"></div>
+      <div class="mini-stats" id="vaultInfo" aria-live="polite">Tries: <b>0</b></div>
+      <div class="row-btns"><button class="btn" id="tryVault" type="button">Try code</button><button class="btn ghost" id="newVault" type="button">New code</button></div>
+    </div>
+    <div class="card egg">
+      <h3>🎂 Collision Party</h3>
+      <p class="hint">Add guests until two share a birthday. Hash collisions work the same way.</p>
+      <canvas class="year" id="year" width="400" height="240" aria-label="Calendar of 365 days with the birthdays of the guests"></canvas>
+      <div class="mini-stats" id="partyInfo" aria-live="polite">Guests: <b>0</b> of 365 days</div>
+      <div class="row-btns"><button class="btn" id="addGuest" type="button">Add guest</button><button class="btn ghost" id="fullParty" type="button">Run 100 parties</button></div>
+    </div>
+    <div class="card egg">
+      <img class="gif" src="assets/gifs/avalanche.gif" alt="Animation: the SHA-256 fingerprint changes completely when one character of the text changes" width="160" height="160">
+      <p class="hint" style="margin:0">Real SHA-256 fingerprints of “trust 0”, “trust 1”, “trust 2”… One character changes, and the whole pattern changes.</p>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  © 2026 柯詩涵 · s25101328 · Information Security research website<br>
+  <span>Psst… click the big title 5 times, or type <kbd>trust</kbd> anywhere.</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- settings ---------- */
+const SITE_URL = "";   // ← optional: put your published website address here, e.g. "https://yourname.github.io/information-security/"
+
+/* ---------- helpers ---------- */
+const $ = (s) => document.querySelector(s);
+let toastTimer;
+function toast(msg, ms = 2800) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms);
+}
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(n = 60) {
+  if (calm) return;
+  const sym = ['🔒', '🔑', '0', '1', '#', '🛡', '256', '✓', '01', '★'];
+  const cols = ['#7a0c1e', '#c4162f', '#ec7b8a', '#ff94a2', '#ffd166'];
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span');
+    s.className = 'confetti'; s.setAttribute('aria-hidden', 'true'); s.textContent = sym[i % sym.length];
+    s.style.left = Math.random() * 97 + 'vw';
+    s.style.color = cols[i % cols.length];
+    s.style.fontSize = 14 + Math.random() * 20 + 'px';
+    s.style.animationDuration = 2.2 + Math.random() * 2.2 + 's';
+    s.style.animationDelay = Math.random() * .6 + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 5200);
+  }
+}
+
+/* ---------- big title: letters + secret clicks ---------- */
+const title = $('#bigTitle');
+['INFORMATION', 'SECURITY'].forEach((word, w) => {
+  const line = document.createElement('span'); line.className = 'line'; line.setAttribute('aria-hidden', 'true');
+  word.split('').forEach((ch, i) => {
+    const s = document.createElement('span'); s.textContent = ch;
+    s.style.animationDelay = (w * 11 + i) * 0.04 + 's'; line.appendChild(s);
+  });
+  title.appendChild(line);
+});
+let clicks = 0, clickTimer;
+title.addEventListener('click', () => {
+  clicks++; clearTimeout(clickTimer); clickTimer = setTimeout(() => clicks = 0, 1500);
+  if (clicks >= 5) { clicks = 0; confetti(); toast('🎉 You found the hidden door! In security, someone always tries the thing nobody expected.', 4200); }
+});
+
+/* ---------- typed secret word ---------- */
+let typed = '';
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input, textarea') || e.key.length !== 1) return;
+  typed = (typed + e.key.toLowerCase()).slice(-5);
+  if (typed === 'trust') { typed = ''; confetti(80); toast('🛡 Trust unlocked! “Trust, but check”: confirm that every patch was really installed.', 4200); }
+});
+
+/* ---------- Avalanche Lab: SHA-256 written out in full, so it also works offline ---------- */
+const PRIMES = []; for (let n = 2; PRIMES.length < 64; n++) if (PRIMES.every(p => n % p)) PRIMES.push(n);
+const frac = (x) => ((x - Math.floor(x)) * 2 ** 32) | 0;
+const K = PRIMES.map(p => frac(Math.cbrt(p))), H0 = PRIMES.slice(0, 8).map(p => frac(Math.sqrt(p)));
+const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+function sha256(text) {
+  const m = new TextEncoder().encode(text), len = ((m.length + 8 >> 6) + 1) * 64, b = new Uint8Array(len);
+  b.set(m); b[m.length] = 128; new DataView(b.buffer).setUint32(len - 4, m.length * 8);
+  const v = new DataView(b.buffer), H = [...H0], w = new Int32Array(64);
+  for (let off = 0; off < len; off += 64) {
+    for (let i = 0; i < 64; i++) {
+      if (i < 16) { w[i] = v.getInt32(off + i * 4); continue; }
+      const a = w[i - 15], c = w[i - 2];
+      w[i] = w[i - 16] + (rotr(a, 7) ^ rotr(a, 18) ^ (a >>> 3)) + w[i - 7] + (rotr(c, 17) ^ rotr(c, 19) ^ (c >>> 10));
+    }
+    let [a, bb, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+      const t2 = ((rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) + ((a & bb) ^ (a & c) ^ (bb & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0;
+    }
+    [a, bb, c, d, e, f, g, h].forEach((x, i) => H[i] = (H[i] + x) | 0);
+  }
+  return H.map(x => (x >>> 0).toString(2).padStart(32, '0')).join('');
+}
+const bitsBox = $('#bits'), hashIn = $('#hashIn');
+for (let i = 0; i < 256; i++) bitsBox.appendChild(document.createElement('i'));
+const cells = [...bitsBox.children]; let prevBits = null;
+function showHash() {
+  const now = sha256(hashIn.value); let diff = 0;
+  cells.forEach((c, i) => {
+    const flip = prevBits !== null && prevBits[i] !== now[i]; if (flip) diff++;
+    c.className = flip ? 'flip' : now[i] === '1' ? 'on' : '';
+  });
+  if (prevBits !== null) $('#flipInfo').innerHTML = `Changed: <b>${diff}</b> of 256 bits (<b>${(diff / 2.56).toFixed(0)}%</b>)`;
+  prevBits = now;
+}
+hashIn.addEventListener('input', showHash);
+$('#oneChar').addEventListener('click', () => {
+  const t = [...hashIn.value]; if (!t.length) t.push('a');
+  const i = Math.floor(Math.random() * t.length), abc = 'abcdefghijklmnopqrstuvwxyz0123456789'; let c;
+  do { c = abc[Math.floor(Math.random() * abc.length)]; } while (c === t[i]);
+  t[i] = c; hashIn.value = t.join(''); showHash();
+});
+showHash();
+
+/* ---------- Leaky Vault: information leaks turn 1,000 codes into at most 10 tries ---------- */
+let code = [], tries = 0, open = false; const dial = [0, 0, 0], dialsBox = $('#dials');
+dial.forEach((_, i) => {
+  const d = document.createElement('div'); d.className = 'dial';
+  d.innerHTML = `<button type="button" aria-label="Digit ${i + 1} up">▲</button><output aria-label="Digit ${i + 1}">0</output><button type="button" aria-label="Digit ${i + 1} down">▼</button>`;
+  const [up, down] = d.querySelectorAll('button');
+  const turn = (k) => { if (open) return; dial[i] = (dial[i] + k + 10) % 10; d.querySelector('output').textContent = dial[i]; d.classList.remove('ok', 'no'); };
+  up.addEventListener('click', () => turn(1)); down.addEventListener('click', () => turn(-1));
+  dialsBox.appendChild(d);
+});
+function newVault() {
+  do { code = [0, 0, 0].map(() => Math.floor(Math.random() * 10)); } while (code.join('') === dial.join(''));
+  tries = 0; open = false; $('#vaultIcon').textContent = '🔒'; $('#vaultInfo').innerHTML = 'Tries: <b>0</b>';
+  [...dialsBox.children].forEach(d => d.classList.remove('ok', 'no'));
+}
+$('#newVault').addEventListener('click', newVault);
+$('#tryVault').addEventListener('click', () => {
+  if (open) { toast('The vault is already open. Press “New code” to play again.'); return; }
+  tries++;
+  [...dialsBox.children].forEach((d, i) => { const ok = dial[i] === code[i]; d.classList.toggle('ok', ok); d.classList.toggle('no', !ok); });
+  open = dial.every((v, i) => v === code[i]);
+  const icon = $('#vaultIcon');
+  if (open) {
+    icon.textContent = '🔓'; confetti(40);
+    $('#vaultInfo').innerHTML = `Open after <b>${tries}</b> ${tries === 1 ? 'try' : 'tries'}! Without the leak, about <b>500</b> on average.`;
+    toast('Lesson: a login page should never say which part was wrong.', 4200);
+  } else {
+    $('#vaultInfo').innerHTML = `Tries: <b>${tries}</b> · green digits are correct`;
+    icon.classList.remove('shake'); void icon.offsetWidth; icon.classList.add('shake');
+  }
+});
+newVault();
+
+/* ---------- Collision Party: birthday problem ---------- */
+const cv = $('#year'), ctx = cv.getContext('2d'); let guests = new Set(), hit = -1;
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function drawYear() {
+  const COLS = 25, s = 16; ctx.clearRect(0, 0, cv.width, cv.height);
+  const off = css('--ice'), on = css('--primary'), two = css('--good');
+  for (let d = 0; d < 365; d++) {
+    ctx.fillStyle = d === hit ? two : guests.has(d) ? on : off;
+    ctx.fillRect((d % COLS) * s + 2, Math.floor(d / COLS) * s + 2, s - 4, s - 4);
+  }
+}
+$('#addGuest').addEventListener('click', () => {
+  if (hit >= 0) { guests = new Set(); hit = -1; }
+  const d = Math.floor(Math.random() * 365);
+  if (guests.has(d)) {
+    hit = d; confetti(30);
+    $('#partyInfo').innerHTML = `Match with guest <b>${guests.size + 1}</b>! (green square)`;
+  } else { guests.add(d); $('#partyInfo').innerHTML = `Guests: <b>${guests.size}</b> of 365 days`; }
+  drawYear();
+});
+$('#fullParty').addEventListener('click', () => {
+  let sum = 0;
+  for (let i = 0; i < 100; i++) { const g = new Set(); let d; while (!g.has(d = Math.floor(Math.random() * 365))) g.add(d); sum += g.size + 1; guests = g; hit = d; }
+  $('#partyInfo').innerHTML = `Average first match: guest <b>${(sum / 100).toFixed(1)}</b><br>(theory: 24.6, not 183)`;
+  drawYear();
+});
+drawYear();
+new MutationObserver(drawYear).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+/* ---------- random facts ---------- */
+const FACTS = [
+  'In 1883 Auguste Kerckhoffs argued that a cipher should stay safe even when the enemy knows how it works. Only the key is secret.',
+  'The attackers in the 2017 Equifax breach used encrypted connections to hide. Encryption protects whoever holds the keys.',
+  'Equifax’s traffic inspection tool was blind for about ten months before the breach because of one expired certificate.',
+  'A hash is not encryption: it has no key, and there is no way to “unhash” it.',
+  'MD5 collisions were published in 2005 and a SHA-1 collision in 2017. Algorithms grow old too.',
+  'A salt is a random value added to a password before hashing, so two people with the same password get different hashes.',
+  'Current NIST guidelines ask for at least 15 characters when a password is the only login factor.',
+  'NIST tells websites not to force regular password changes unless there is evidence of a leak.',
+  'With 23 people in a room, the chance that two share a birthday is about 50%. Hash collisions follow the same rule.',
+  'SHA-256 always gives 256 bits, whether you hash one letter or a whole film.',
+  'NIST’s Cybersecurity Framework 2.0 (2024) added a sixth function, Govern, at the center of the other five.',
+  'Diffie and Hellman showed in 1976 how two strangers can agree on a secret while everyone is listening.',
+];
+let lastFact = -1;
+$('#factBtn').addEventListener('click', () => {
+  let i; do { i = Math.floor(Math.random() * FACTS.length); } while (i === lastFact); lastFact = i;
+  const f = $('#fact'); f.style.opacity = 0; setTimeout(() => { f.textContent = FACTS[i]; f.style.opacity = 1; }, 200);
+});
+
+/* ---------- link 2: video ---------- */
+const vid = $('#videoLink');
+if (vid.dataset.video) { vid.href = vid.dataset.video; $('#videoBadge').remove(); }
+else vid.addEventListener('click', (e) => { e.preventDefault(); toast('🎬 The video report is coming soon!'); });
+
+/* ---------- link 5: website ---------- */
+const url = SITE_URL || location.href.split('#')[0];
+const site = $('#siteLink'); site.href = url;
+site.addEventListener('click', async (e) => {
+  e.preventDefault();
+  try { await navigator.clipboard.writeText(url); toast('🔗 Website link copied: ' + url, 3500); }
+  catch { toast('🌐 ' + url, 4000); }
+});
+
+/* ---------- move rails under the content on small screens ---------- */
+const wrap = $('#railsWrap'), left = $('.rail.left'), right = $('.rail.right'), layout = $('.layout');
+function placeRails() {
+  if (window.innerWidth < 1220) { if (left.parentElement !== wrap) { wrap.append(left, right); wrap.style.marginTop = '28px'; } }
+  else if (left.parentElement !== layout) { layout.prepend(left); layout.append(right); wrap.style.marginTop = '0'; }
+}
+placeRails(); addEventListener('resize', placeRails);
+</script>
+</body>
+</html>

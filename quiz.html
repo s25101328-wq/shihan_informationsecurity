@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Information Security Q&amp;A Quiz · 柯詩涵 s25101328</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo">🛡</span><span>← Back to Information Security</span></a>
+  <button class="theme-toggle" type="button" aria-label="Toggle dark mode"><span class="knob">☀</span></button>
+</header>
+
+<div class="quiz-wrap">
+  <div class="quiz-head">
+    <span class="eyebrow">Question &amp; Answer</span>
+    <h1>Security Quiz</h1>
+    <p style="color:var(--muted);margin:0">15 multiple-choice questions based on the abstract and the presentation. Choose one answer for each.</p>
+    <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+    <small style="color:var(--muted)"><span id="answered">0</span> / 15 answered</small>
+  </div>
+
+  <form id="quiz"></form>
+
+  <div class="quiz-actions">
+    <button class="btn" id="submit" type="button">Check my answers</button>
+    <button class="btn ghost" id="retry" type="button">Try again</button>
+  </div>
+
+  <div class="card result" id="result" style="margin-top:24px" aria-live="polite">
+    <div class="score-big" id="score"></div>
+    <p id="verdict" style="font-size:18px;margin:6px 0 0"></p>
+  </div>
+</div>
+
+<footer>© 2026 柯詩涵 · s25101328 · <a href="index.html">Back to the main page</a></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const Q = [
+  {"q": "What are the two main questions of this research?", "o": ["Who invented computers, and when?", "Why do real systems fail, and what can cryptography actually guarantee?", "Which antivirus program is best, and how much does it cost?", "How fast is the internet, and who owns it?"], "a": 1, "e": "The paper studies one real breach for the first question and runs three experiments for the second."},
+  {"q": "A file must not be changed without permission. Which security goal is this?", "o": ["Confidentiality", "Availability", "Integrity", "Non-repudiation"], "a": 2, "e": "Integrity means the information is accurate and has not been changed without permission."},
+  {"q": "What does Kerckhoffs’s principle (1883) say?", "o": ["Keep the method secret and publish the key", "Change every password each month", "Use two ciphers at the same time", "Only the key should have to be secret, not the method"], "a": 3, "e": "A good system stays safe even when the enemy knows how it works."},
+  {"q": "What did Diffie and Hellman show in 1976?", "o": ["How two parties can agree on a secret over a public channel", "How to break MD5", "How to store passwords with a salt", "How to build the first firewall"], "a": 0, "e": "Their key agreement made it possible for strangers to communicate securely."},
+  {"q": "Which statement about a hash function such as SHA-256 is correct?", "o": ["It is encryption with a very long key", "It can be reversed with the private key", "It has no key and gives a fingerprint of fixed length", "Its output gets longer when the file is bigger"], "a": 2, "e": "SHA-256 always gives 256 bits, has no key, and cannot be reversed."},
+  {"q": "Which function is at the center of the NIST Cybersecurity Framework 2.0 and guides the other five?", "o": ["Govern", "Detect", "Protect", "Recover"], "a": 0, "e": "Govern sets strategy, roles, and policy. It became a separate function in version 2.0."},
+  {"q": "For about how long was the data theft at Equifax unnoticed in 2017?", "o": ["About 2 days", "About 23 days", "About 76 days", "About 575 days"], "a": 2, "e": "It began on May 13 and was discovered on July 29, 2017: about 76 days according to the GAO."},
+  {"q": "Why did Equifax’s traffic inspection tool not see the attack?", "o": ["The attackers broke SHA-256", "A digital certificate had expired, so encrypted traffic was not inspected", "The company had no such tool", "The tool was stolen first"], "a": 1, "e": "The certificate had expired about ten months before the breach. After it was replaced, the attack was seen almost at once."},
+  {"q": "Which of these was NOT a cause of the Equifax breach in the analysis?", "o": ["An outdated contact list", "Databases that were not separated", "Unencrypted usernames and passwords", "A broken encryption algorithm"], "a": 3, "e": "No cipher was broken. The causes were ordinary management gaps."},
+  {"q": "In Experiment 1, one input bit was changed. How much of the SHA-256 output changed on average?", "o": ["6.2%", "25.0%", "50.0%", "100%"], "a": 2, "e": "About 128 of 256 bits changed: the avalanche effect. The 6.2% result belongs to the simple checksum."},
+  {"q": "MD5 also scored 49.8% in the avalanche test, but it has been broken since 2005. What does this show?", "o": ["The experiment was wrong", "A good avalanche effect is necessary, but it does not prove that a function is secure", "MD5 is safe again", "SHA-256 is broken too"], "a": 1, "e": "Passing one simple test is not the same as resisting a skilled attacker."},
+  {"q": "According to the birthday bound, about how many hashes are needed for a collision when there are N possible outputs?", "o": ["About the square root of N", "About N ÷ 2", "Exactly N", "About N × N"], "a": 0, "e": "With 28 bits (over 268 million outputs) the first collision came after only about 22,000 hashes."},
+  {"q": "In Experiment 3, how did PBKDF2 compare with plain SHA-256?", "o": ["It was about 411 times faster", "It took the same time", "It was about 4 times slower", "It was about 411,000 times slower per guess"], "a": 3, "e": "For a random eight-letter password, the average search grew from 1.9 days to about 2,200 years on the test computer."},
+  {"q": "Why can slow hashing NOT protect a password like “password1”?", "o": ["It is too long", "It contains a number", "It is among the very first guesses, so the attacker needs only a few tries", "PBKDF2 does not accept it"], "a": 2, "e": "The calculated times are only valid for random passwords. That is why new passwords should also be checked against a list of common ones."},
+  {"q": "What is the main conclusion of the paper?", "o": ["Strong cryptography is necessary but not sufficient; trust also depends on daily management", "Cryptography is useless in real life", "Buying more tools always solves the problem", "Only governments can protect information"], "a": 0, "e": "The mathematics kept its promises. The failures came from missing checks."}
+];
+
+const form = document.getElementById('quiz');
+const L = 'ABCD';
+Q.forEach((item, i) => {
+  const div = document.createElement('div');
+  div.className = 'card q'; div.id = 'q' + i;
+  div.innerHTML = `<h3><span class="qn">${i + 1}</span><span>${item.q}</span></h3>` +
+    item.o.map((t, k) => `<label class="opt"><input type="radio" name="q${i}" value="${k}"><b>${L[k]}.</b> <span>${t}</span></label>`).join('') +
+    `<div class="explain">💡 ${item.e}</div>`;
+  form.appendChild(div);
+});
+
+function progress() {
+  const n = Q.filter((_, i) => form.querySelector(`input[name=q${i}]:checked`)).length;
+  document.getElementById('answered').textContent = n;
+  document.getElementById('bar').style.width = (n / Q.length * 100) + '%';
+  return n;
+}
+form.addEventListener('change', progress);
+
+let toastTimer;
+function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2800); }
+
+document.getElementById('submit').addEventListener('click', () => {
+  const n = progress();
+  if (n < Q.length) {
+    toast(`Please answer all questions (${Q.length - n} left).`);
+    const first = Q.findIndex((_, i) => !form.querySelector(`input[name=q${i}]:checked`));
+    document.getElementById('q' + first).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  let score = 0;
+  Q.forEach((item, i) => {
+    const box = document.getElementById('q' + i); box.classList.add('graded');
+    const chosen = +form.querySelector(`input[name=q${i}]:checked`).value;
+    box.querySelectorAll('.opt').forEach((lab, k) => {
+      lab.classList.toggle('correct', k === item.a);
+      lab.classList.toggle('wrong', k === chosen && k !== item.a);
+    });
+    box.querySelectorAll('input').forEach(inp => inp.disabled = true);
+    if (chosen === item.a) score++;
+  });
+  const pct = Math.round(score / Q.length * 100);
+  document.getElementById('score').textContent = `${score} / ${Q.length}`;
+  document.getElementById('verdict').textContent =
+    pct === 100 ? '🏆 Perfect score! Your knowledge is fully patched.' :
+    pct >= 80 ? `🎉 Excellent — ${pct}%. Only a small gap left to patch!` :
+    pct >= 60 ? `👍 Good job — ${pct}%. Review the explanations to improve.` :
+    `📚 ${pct}%. Read the abstract and slides again, then retry!`;
+  const r = document.getElementById('result'); r.classList.add('show');
+  r.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+document.getElementById('retry').addEventListener('click', () => {
+  form.reset();
+  document.querySelectorAll('.q').forEach(b => { b.classList.remove('graded'); b.querySelectorAll('.opt').forEach(l => l.classList.remove('correct', 'wrong')); b.querySelectorAll('input').forEach(i => i.disabled = false); });
+  document.getElementById('result').classList.remove('show');
+  progress(); window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
